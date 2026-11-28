@@ -1,24 +1,45 @@
+
 package com.maram.inspire;
 
 import android.os.Bundle;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import com.maram.inspire.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
+
+    ActivityMainBinding binding;
+
+    String[] quotes = {
+            "Believe in yourself. Every small step brings you closer to your dreams.",
+            "You are capable of amazing things.",
+            "Every day is a new chance to grow.",
+            "Don't give up. Great things take time.",
+            "Your only limit is your mind.",
+            "Start where you are. Use what you have. Do what you can."
+    };
+
+    int quoteIndex = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+        binding.btnNewQuote.setOnClickListener(v -> {
+
+            quoteIndex++;
+
+            if (quoteIndex == quotes.length) {
+                quoteIndex = 0;
+            }
+
+            binding.tvQuote.setText(quotes[quoteIndex]);
+
         });
     }
 }
+
