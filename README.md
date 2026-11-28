@@ -31,7 +31,11 @@ Inspire is a beginner-friendly Android application built using Java. It allows u
 
 ## Developer
 
-## App Screenshot
+## App Screenshots
 
-![Inspire App Screenshot](inspire.png)
+### Screenshot 1
+![Inspire Screenshot 1](inspire1.jpg)
+
+### Screenshot 2
+![Inspire Screenshot 2](inspire2.jpg)
 Created as a practice Android project to learn Java development and Git/GitHub.
