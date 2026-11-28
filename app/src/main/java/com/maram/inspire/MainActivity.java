@@ -34,7 +34,7 @@ public class MainActivity extends AppCompatActivity {
             quoteIndex++;
 
             if (quoteIndex == quotes.length) {
-                quoteIndex = 0;
+                quoteIndex =0;
             }
 
             binding.tvQuote.setText(quotes[quoteIndex]);
